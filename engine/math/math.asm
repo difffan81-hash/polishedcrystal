@@ -15,8 +15,6 @@ Multiply::
 
 ; hMultiplier is one byte.
 ; performs dehl * a
-	ldh a, [hMultiplicand]
-	ld e, a
 	ldh a, [hMultiplicand + 1]
 	ld h, a
 	ldh a, [hMultiplicand + 2]
@@ -24,11 +22,13 @@ Multiply::
 
 	xor a
 	ld d, a
+    ldh a, [hMultiplier]
+	ld e, a
 	ldh [hProduct], a
 	ldh [hProduct + 1], a
 	ldh [hProduct + 2], a
 	ldh [hProduct + 3], a
-	ldh a, [hMultiplier]
+	ldh a, [hMultiplier + 1]
 	and a
 	ret z
 .loop
