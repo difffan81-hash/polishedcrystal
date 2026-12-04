@@ -36,7 +36,7 @@ _PlayMonCry::
 	call GetCryIndex
 	jr c, .done
 
-	ld e, c
+	ld e, hl
 	ld d, b
 	call PlayCry
 
