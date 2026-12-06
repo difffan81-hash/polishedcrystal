@@ -159,9 +159,9 @@ LoadContestantName:
 	ld hl, BugContestantPointers
 	add hl, bc
 	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	ld a, [hl]
+	ld h, [hli]
+	ld l, a, [hli, hl]
 ; Copy the Trainer Class to [wNamedObjectIndex] and c.
 	ld a, [hli]
 	ld c, a
