@@ -14,7 +14,7 @@ MACRO? tileframe
 		if tile_id < $80
 			dw (vTiles2 tile tile_id) | tile_bank
 		else
-			dw (vTiles1 tile (tile_id - $80)) | tile_bank
+			dw (vTiles1 tile (tile_id - ${02x:tile_id})) | tile_bank
 		endc
 	else
 		dw 0
